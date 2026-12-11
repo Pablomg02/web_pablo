@@ -76,8 +76,11 @@ Structure, in data + template:
 - `src/js/site.js`
   - Progressive interactions: theme, dropdown menu and share.
 - `src/assets/fonts/space-grotesk-latin.woff2`
-  - Local font for headings and interface. The body uses the system font and
-    Press Start 2P is reserved for the brand.
+  - Local font for body text, headings and interface.
+- `src/assets/fonts/orbitron-latin.woff2`
+  - Local variable font for section titles and numeric accents.
+- `src/assets/fonts/press-start-2p-latin.woff2`
+  - Pixel font for the PMD logo, profile names and link badges.
 - `src/assets/images/favicon.svg`
 - `src/assets/images/favicon.png`
   - Site icons.

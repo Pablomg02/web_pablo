@@ -31,6 +31,15 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../assets/fonts/orbitron-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Handwriting, for the notes around the research map on the home. */
 @font-face {
   font-family: 'Caveat';
@@ -129,6 +138,7 @@
   --footer-link-opacity: 1;
   --font-heading: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-section: 'Orbitron', var(--font-heading);
   --font-brand: 'Press Start 2P', monospace;
   --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
   --max-width: 1080px;
@@ -817,6 +827,11 @@ hr {
 /* --- Article content --- */
 .content > h1:first-child {
   position: relative;
+  font-family: var(--font-section);
+  font-size: clamp(2.4rem, 6vw, 3.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   padding-bottom: 1.25rem;
 }
 
@@ -909,6 +924,12 @@ hr {
   margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
 }
 
+.home-section__heading h2,
+.experience-group__title,
+.link-group__title {
+  font-family: var(--font-section);
+}
+
 .home-section__heading h2 {
   margin: 0;
   color: var(--color-text);
@@ -920,8 +941,9 @@ hr {
 }
 
 .home-section__index {
-  font-family: var(--font-brand);
-  font-size: 0.58rem;
+  font-family: var(--font-section);
+  font-size: 0.75rem;
+  font-weight: 750;
   color: var(--color-header-accent);
 }
 
@@ -1900,8 +1922,13 @@ hr {
   .home-section--split .home-section__heading {
     align-items: flex-start;
     margin-bottom: 0;
+    container-type: inline-size;
   }
 
+  /* Leave room for the index beside the longest word, “investigación”. */
+  .home-section--split .home-section__heading h2 {
+    font-size: min(1.65rem, calc((100cqw - 2.4rem) / 7.3));
+  }
 }
 
 /* The portrait sits beside the name. Square, with the hero's offset shadow,
@@ -2562,11 +2589,10 @@ em {
   overflow-wrap: break-word;
 }
 
-/* Below 360px the clamp's floor is too wide for "Magariños" beside the
-   portrait and the word broke mid-letter; follow the viewport instead. */
+/* Keep the blinking cursor on the same line as the surname. */
 @media (max-width: 359px) {
   .links-profile__name {
-    font-size: 4.4vw;
+    font-size: 4.1vw;
   }
 }
 
@@ -2652,7 +2678,7 @@ em {
   background: color-mix(in srgb, var(--color-notes-link) 12%, transparent);
 }
 
-/* Each group is headed like a home section: a pixel index, the title, and a
+/* Each group is headed like a home section: an index, the title, and a
    hairline running to the right edge. */
 .link-group + .link-group {
   margin-top: clamp(2.25rem, 6vw, 2.75rem);
@@ -2673,8 +2699,9 @@ em {
 }
 
 .link-group__index {
-  font-family: var(--font-brand);
-  font-size: 0.55rem;
+  font-family: var(--font-section);
+  font-size: 0.75rem;
+  font-weight: 750;
   color: var(--color-header-accent);
 }
 
@@ -3656,8 +3683,9 @@ em {
 
 .photo-tile__year {
   flex: none;
-  font-family: var(--font-brand);
-  font-size: 0.55rem;
+  font-family: var(--font-section);
+  font-size: 0.75rem;
+  font-weight: 750;
   color: #e0b53a;
 }
 
@@ -3808,8 +3836,9 @@ html:has(.gallery-viewer[open]) {
 
 .gallery-viewer__count {
   margin-right: auto;
-  font-family: var(--font-brand);
-  font-size: 0.6rem;
+  font-family: var(--font-section);
+  font-size: 0.75rem;
+  font-weight: 750;
   color: var(--color-muted);
 }
 
@@ -4123,7 +4152,13 @@ img {
     padding-top: 1.5rem;
   }
 
+  .home-section__heading h2,
+  .experience-group__title {
+    font-size: min(1.5rem, 7.5vw);
+  }
+
   .content > h1:first-child {
+    font-size: min(2.1rem, 9.5vw);
     padding-bottom: 1rem;
   }
 
