@@ -57,9 +57,8 @@ var siteStrings = siteStringsByLang[document.documentElement.lang] || siteString
   }
 }());
 
-// The menu scrolls sideways on narrow windows (see the matching block in
-// style.css). It fades only while there really is more of it to reach, so a
-// menu that fits keeps its last item crisp.
+// Fade only the edges that lead to more links. Keep the current section in
+// view on arrival, then leave the reader free to pan the menu either way.
 (function () {
   var nav = document.querySelector('.site-nav');
 
@@ -67,18 +66,45 @@ var siteStrings = siteStringsByLang[document.documentElement.lang] || siteString
     return;
   }
 
-  // Measured without the class: it adds a spacer at the end of the menu,
-  // which would keep the menu "scrollable" after the window grows to fit it.
-  function syncNavFade() {
-    nav.classList.remove('is-scrollable');
-    nav.classList.toggle('is-scrollable', nav.scrollWidth - nav.clientWidth > 1);
+  function syncEdges() {
+    nav.classList.toggle('has-left', nav.scrollLeft > 1);
+    nav.classList.toggle('has-right', nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 1);
   }
 
-  syncNavFade();
-  window.addEventListener('resize', syncNavFade);
+  function revealLink(link) {
+    if (link && nav.scrollWidth > nav.clientWidth) {
+      var bounds = nav.getBoundingClientRect();
+      var item = link.getBoundingClientRect();
+      var inset = parseFloat(getComputedStyle(nav).scrollPaddingInlineStart);
+      if (item.left < bounds.left + inset || item.right > bounds.right - inset) {
+        nav.scrollLeft += item.left - bounds.left + (item.width - bounds.width) / 2;
+      }
+    }
+    syncEdges();
+  }
 
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(syncNavFade, syncNavFade);
+  function layout() {
+    revealLink(nav.querySelector(':focus-visible') || nav.querySelector('.is-active'));
+  }
+
+  nav.addEventListener('scroll', syncEdges, { passive: true });
+  nav.addEventListener('focusin', function (event) {
+    if (event.target.matches(':focus-visible')) {
+      revealLink(event.target);
+    }
+  });
+
+  // Ignore height-only changes as mobile browser controls come and go.
+  var width = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (width !== window.innerWidth) {
+      width = window.innerWidth;
+      layout();
+    }
+  });
+  layout();
+  if (document.fonts) {
+    document.fonts.ready.then(layout);
   }
 }());
 

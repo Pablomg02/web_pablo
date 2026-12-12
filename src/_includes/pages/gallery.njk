@@ -104,11 +104,14 @@
         }
       }
 
-      var lastWidth = 0;
+      // Fit the first row before paint. Later changes to the rows also
+      // change the observed height, so write them outside the resize callback.
+      var lastWidth = gallery.clientWidth;
+      layout();
       new ResizeObserver(function () {
         if (gallery.clientWidth !== lastWidth) {
           lastWidth = gallery.clientWidth;
-          layout();
+          window.requestAnimationFrame(layout);
         }
       }).observe(gallery);
     }());

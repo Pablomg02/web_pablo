@@ -212,6 +212,7 @@
 /* --- Base --- */
 html {
   font-size: 18px;
+  scroll-padding-top: 5rem;
 }
 
 @media (min-width: 1100px) {
@@ -276,9 +277,12 @@ body::before {
       color-mix(in srgb, var(--color-glow-soft) 15%, transparent) 70%,
       transparent 100%
     ),
+    /* Quiet the grid under the reading column, keeping it crisp at the edges. */
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-bg) 70%, transparent) 38% 62%, transparent),
+    radial-gradient(ellipse 52% 55% at 100% 100%, var(--color-glow-soft), transparent),
     linear-gradient(var(--color-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-  background-size: auto, auto, 24px 24px, 24px 24px;
+  background-size: auto, auto, auto, auto, 24px 24px, 24px 24px;
   background-position: top left;
 }
 
@@ -351,8 +355,17 @@ body::before {
 }
 
 /* The same divider sets the language and theme switches apart from the
-   menu. On a phone they sit on the brand's row instead, so no line. */
-@media (min-width: 601px) {
+   menu. In the two-row layout they sit beside the brand instead. */
+@media (min-width: 941px) {
+  .site-header__actions,
+  .site-nav {
+    flex-grow: 1;
+  }
+
+  .site-nav {
+    justify-content: center;
+  }
+
   .site-nav + * {
     position: relative;
     margin-left: var(--nav-divider-space, 0.9rem);
@@ -371,6 +384,7 @@ body::before {
 }
 
 .site-nav__link {
+  --nav-shadow: var(--color-notes-shadow);
   display: inline-flex;
   align-items: center;
   font-family: var(--font-heading);
@@ -396,7 +410,7 @@ body::before {
 .site-nav__link.is-active {
   color: var(--color-notes-link);
   border-color: var(--color-notes-link);
-  box-shadow: 4px 4px 0 var(--color-notes-shadow);
+  box-shadow: 4px 4px 0 var(--nav-shadow);
 }
 
 /* The personal half of the menu (writing, photos) is set in the text tone
@@ -407,6 +421,7 @@ body::before {
 .site-nav__link--personal:hover,
 .site-nav__link--personal:focus-visible,
 .site-nav__link--personal.is-active {
+  --nav-shadow: var(--color-nav-personal-shadow);
   color: var(--color-nav-personal);
 }
 
@@ -416,8 +431,27 @@ body::before {
   border-color: var(--color-nav-personal);
 }
 
-.site-nav__link--personal.is-active {
-  box-shadow: 4px 4px 0 var(--color-nav-personal-shadow);
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav__link {
+    transition: border-color 0.16s, box-shadow 0.16s, translate 0.16s;
+  }
+
+  .site-nav__link:not(.is-active):is(:hover, :focus-visible) {
+    box-shadow: 2px 2px 0 var(--nav-shadow);
+  }
+
+  .site-nav .site-nav__link:active {
+    translate: 2px 2px;
+    box-shadow: none;
+  }
+
+  .theme-toggle svg {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .theme-toggle:is(:hover, :focus-visible) svg {
+    transform: rotate(25deg) scale(1.15);
+  }
 }
 
 .site-nav__link:not(.site-nav__link--personal) + .site-nav__link--personal {
@@ -630,6 +664,7 @@ main {
 /* The home is a full-width composition, not a reading column. */
 .page-index main {
   max-width: var(--max-width);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 /* Dense CV and publication pages, and the article lists, get a wider
@@ -759,6 +794,7 @@ p {
    `.content > h1:first-child + p` and needs no specificity guard. */
 .home-subtitle {
   max-width: 60ch;
+  text-wrap: balance;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 500;
@@ -863,6 +899,7 @@ hr {
   --hero-shadow: 8px;
   position: relative;
   max-width: 960px;
+  margin-inline: auto;
   padding: clamp(1.75rem, 5vw, 3.5rem);
   overflow: hidden;
   background: var(--color-surface);
@@ -876,6 +913,8 @@ hr {
 .home-hero::after {
   content: '';
   position: absolute;
+  z-index: 2;
+  pointer-events: none;
   top: 0;
   right: 0;
   width: clamp(5rem, 14vw, 9rem);
@@ -895,6 +934,7 @@ hr {
 
 .home-intro {
   max-width: 73ch;
+  text-wrap: pretty;
   margin: clamp(2rem, 5vw, 3.25rem) 0 0;
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
   border-top: 1px solid var(--color-border);
@@ -2015,6 +2055,19 @@ hr {
   opacity: 1;
 }
 
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  .home-hero__portrait::before {
+    animation: frame-portrait 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s backwards;
+  }
+
+  @keyframes frame-portrait {
+    from {
+      opacity: 0;
+      inset: -18px;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-hero__portrait::before,
   .home-hero__portrait::after {
@@ -2025,7 +2078,7 @@ hr {
 /* The phone backdrop portrait follows the system dark theme too. */
 @media (max-width: 600px) and (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .home-hero__portrait img {
-    filter: brightness(0.5) saturate(0.75);
+    filter: brightness(0.66) saturate(0.75);
     opacity: 1;
   }
 }
@@ -3597,6 +3650,13 @@ em {
     border-color: var(--color-header-accent);
   }
 
+  /* Keep the nine-pixel square, with a larger area to click around it. */
+  .scroll-rail__mark::before {
+    content: '';
+    position: absolute;
+    inset: -9px;
+  }
+
   .scroll-rail__mark:focus-visible {
     outline: 2px solid var(--color-header-accent);
     outline-offset: 2px;
@@ -3895,14 +3955,14 @@ img {
 @media (max-width: 1100px) {
   .site-header__actions {
     --actions-gap: 0.3rem;
-    flex: 0 1 auto;
     min-width: 0;
   }
 
   .site-nav {
-    --nav-gap: 0.3rem;
+    --nav-gap: clamp(0.3rem, 5vw - 42px, 0.75rem);
     min-width: 0;
     justify-content: flex-start;
+    justify-content: safe center;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -3914,7 +3974,7 @@ img {
   }
 
   .site-nav__link {
-    padding-inline: 0.55rem;
+    padding-inline: clamp(0.55rem, 2vw - 9px, 0.7rem);
   }
 
   /* A scrolling menu would clip an absolute dropdown; a fixed one escapes
@@ -3929,50 +3989,15 @@ img {
   }
 }
 
-/* The menu is now the box that scrolls, so it clips whatever leaves it: the
-   padding gives the active link's 4px shadow room to show, and the negative
-   margin keeps the header as tall as before. The switches beside it keep
-   their 44px tap target instead of shrinking to make room for the menu. The
-   phone layout sets its own padding, so keep this to 601px and up. */
-@media (min-width: 601px) and (max-width: 1100px) {
-  .site-nav {
-    padding: 0 6px 6px 0;
-    margin-bottom: -6px;
-  }
-
-  .lang-switch,
-  .theme-toggle {
-    flex-shrink: 0;
-  }
-}
-
-/* While the menu is cut short it fades out at its right edge, the way the
-   phone layout does, so it reads as "more of it" instead of as a wrong label.
-   site.js adds `is-scrollable`; a menu that fits is left untouched. The phone
-   layout below masks unconditionally, so keep this to 601px and up. */
-@media (min-width: 601px) and (max-width: 1100px) {
-  .site-nav.is-scrollable {
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
-  }
-
-  .site-nav.is-scrollable::after {
-    content: "";
-    flex: 0 0 2.5rem;
-  }
-}
-
-@media (max-width: 600px) {
+/* Give the menu its own row once the longer Spanish labels would be
+   clipped. Centre the row when it fits, otherwise pan from the first link. */
+@media (max-width: 940px) {
   html {
-    font-size: 17px;
+    scroll-padding-top: 7rem;
   }
 
-  /* Two rows: the brand with the language and theme switches, then the
-     whole menu underneath. The header never scrolls; the menu row does, and
-     fades out at its right edge to show there is more of it. */
   .site-header__inner {
     flex-wrap: wrap;
-    overflow: visible;
     padding: 0.35rem 1rem 0;
     gap: 0 0.3rem;
   }
@@ -3982,30 +4007,49 @@ img {
   }
 
   .site-brand {
-    font-size: 0.75rem;
     margin-right: auto;
   }
 
   .site-nav {
     order: 1;
     flex: 1 0 100%;
-    justify-content: flex-start;
     margin-inline: -1rem;
-    padding: 0.15rem 1rem 0.45rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-padding-inline: 1rem;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    padding: 0.3rem 1rem 0.45rem;
+    scroll-padding-inline: 2rem;
+    mask-image: linear-gradient(90deg, var(--left-edge, black), black 2rem,
+      black calc(100% - 2rem), var(--right-edge, black));
   }
 
-  .site-nav::-webkit-scrollbar {
-    display: none;
+  .site-nav.has-left {
+    --left-edge: transparent;
   }
 
-  .site-nav::after {
-    content: "";
-    flex: 0 0 1.5rem;
+  .site-nav.has-right {
+    --right-edge: transparent;
+  }
+}
+
+/* Leave space for the active tab's shadow and the keyboard focus outline
+   inside the scrollable row without making the header taller. */
+@media (min-width: 941px) and (max-width: 1100px) {
+  .site-nav {
+    padding: 6px;
+    margin: -6px;
+  }
+
+  .lang-switch,
+  .theme-toggle {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 17px;
+  }
+
+  .site-brand {
+    font-size: 0.75rem;
   }
 
   .site-nav__link {
@@ -4040,7 +4084,8 @@ img {
     font-size: 1.42rem;
   }
 
-  main {
+  main,
+  .page-index main {
     padding: 2rem 1rem 3.5rem;
   }
 
@@ -4057,9 +4102,8 @@ img {
     margin-top: 1.75rem;
   }
 
-  /* On a phone the portrait turns into the hero's backdrop: it fills the
-     top right of the card, darkened (washed out in the light theme) and
-     fading towards the text, so the name reads over its quietest part. */
+  /* Keep the eyes beside the first name and fade the portrait out where
+     the longer surname crosses it. */
   .home-hero__top {
     display: block;
     position: relative;
@@ -4083,26 +4127,22 @@ img {
     z-index: -1;
     top: -1.5rem;
     right: -1.25rem;
-    width: min(78%, 20rem);
+    width: min(44vw, 11rem);
     pointer-events: none;
-    -webkit-mask-image:
-      linear-gradient(to left, #000 35%, transparent 95%),
-      linear-gradient(to bottom, #000 45%, transparent 100%);
-    -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to left, #000 35%, transparent 95%),
-      linear-gradient(to bottom, #000 45%, transparent 100%);
+      linear-gradient(to right, transparent, #000 46%),
+      linear-gradient(to bottom, #0009 20%, #000 42%, transparent 82%);
     mask-composite: intersect;
   }
 
   .home-hero__portrait img {
     border: 0;
     filter: grayscale(0.3);
-    opacity: 0.32;
+    opacity: 0.48;
   }
 
   :root[data-theme='dark'] .home-hero__portrait img {
-    filter: brightness(0.5) saturate(0.75);
+    filter: brightness(0.66) saturate(0.75);
     opacity: 1;
   }
 
