@@ -6,10 +6,15 @@ layout: base.njk
    mapped to the page's language here. #}
 {% set backUrl = (backUrl or '/thoughts/') | localeUrl(lang) %}
 {% set backLabel = t[backLabelKey or 'thoughts'] %}
+{% set series = collections.notebook if pageKey == 'notebook-article' else collections.thought %}
+{% set number = (series | inLanguage(lang) | findIndexByUrl(page.url)) + 1 %}
 <a class="notes-back-link" href="{{ backUrl | relativeUrl(page.url) }}">&lt;&lt; {{ t.backTo }} {{ backLabel }}</a>
 
 <article class="content essay" data-scroll-headings>
   <header class="essay__header">
+    <div class="essay__folio">
+      {{ backLabel }} <span class="essay__number">{{ "0" if number < 10 }}{{ number }}</span>
+    </div>
     <h1>{{ title }}</h1>
     {% set hasPdf = tags and 'notebook' in tags and (page.inputPath | inputPdfExists) %}
     {% if date or (topics and topics.length) or hasPdf %}
@@ -31,7 +36,7 @@ layout: base.njk
           data-share-url="{{ page.url | absoluteUrl(site.url) | escape }}"
           aria-label="{{ t.share }}: {{ title | escape }}"
         >{{ t.share }}</a>
-        <span class="essay__share-separator essay__share-separator--linkedin" aria-hidden="true">|</span>
+        <span class="essay__meta-separator" aria-hidden="true">|</span>
         <a
           class="linkedin-share-link"
           href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absoluteUrl(site.url) | urlEncode }}"
@@ -40,7 +45,7 @@ layout: base.njk
           title="{{ t.share }} {{ t.shareOn }} LinkedIn"
           aria-label="{{ t.share }} {{ t.shareOn }} LinkedIn: {{ title | escape }}"
         >LinkedIn</a>
-        <span class="essay__share-separator essay__share-separator--x" aria-hidden="true">|</span>
+        <span class="essay__meta-separator" aria-hidden="true">|</span>
         <a
           class="x-share-link"
           href="https://twitter.com/intent/tweet?url={{ page.url | absoluteUrl(site.url) | urlEncode }}&amp;text={{ title | urlEncode }}"
@@ -51,7 +56,7 @@ layout: base.njk
         >X</a>
         {% if hasPdf %}
           {% set pdfUrl = (page.url | stripTrailingSlash) + '.pdf' %}
-          <span class="essay__share-separator" aria-hidden="true">|</span>
+          <span class="essay__meta-separator" aria-hidden="true">|</span>
           <a
             class="pdf-download-link"
             href="{{ pdfUrl | relativeUrl(page.url) }}"
@@ -71,4 +76,5 @@ layout: base.njk
     {% endif %}
   </header>
   {{ content | safe }}
+  {% include "partials/signature.njk" %}
 </article>

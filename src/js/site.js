@@ -292,8 +292,7 @@ var siteStrings = siteStringsByLang[document.documentElement.lang] || siteString
 //   into view; a child with `data-reveal-each` passes that on to its own
 //   children. `data-reveal` outside a step rises as a single block.
 // - An article marks itself with `data-scroll-headings` instead: its header
-//   and each of its `h2` become the steps of the rail, and nothing rises, so
-//   the text the reader is about to read never moves.
+//   and each of its `h2` become steps on the rail. The text stays still.
 // Reduced motion keeps only the rail, which moves with the reader's own
 // scrolling. What is already on screen when the page opens is left still.
 (function () {
@@ -894,7 +893,7 @@ var siteStrings = siteStringsByLang[document.documentElement.lang] || siteString
   });
 }());
 
-// The signature at the end of the home intro writes itself the first time
+// The signature at the end of the home intro or an essay writes itself the first time
 // most of it is in view (the animation and its timing are in style.css and
 // the markup; see "signature" there). It is armed (hidden) only here, so
 // without JavaScript, or with reduced motion, it is simply shown.

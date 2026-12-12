@@ -861,13 +861,17 @@ hr {
 }
 
 /* --- Article content --- */
-.content > h1:first-child {
-  position: relative;
+.content > h1:first-child,
+.essay__header h1 {
   font-family: var(--font-section);
-  font-size: clamp(2.4rem, 6vw, 3.65rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.content > h1:first-child {
+  position: relative;
+  font-size: clamp(2.4rem, 6vw, 3.65rem);
   padding-bottom: 1.25rem;
 }
 
@@ -3290,6 +3294,46 @@ em {
 }
 
 /* --- Essay page --- */
+.page-thought main,
+.page-notebook-article main {
+  --paper-inset: clamp(1rem, 6vw, 4rem);
+  max-width: calc(var(--reading-width) + 2 * var(--paper-inset) + 3rem + 2px);
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.essay {
+  position: relative;
+  padding: clamp(1rem, 3vw, 2rem) var(--paper-inset) 2rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-solid);
+  background-image: linear-gradient(var(--color-accent-soft), transparent 19rem);
+  box-shadow: 6px 6px var(--color-bg), 7px 7px var(--color-border),
+    12px 12px var(--color-accent-soft);
+  overflow-wrap: anywhere;
+}
+
+/* A ruled margin down the sheet, with a dotted grid behind the title. */
+.essay::before,
+.essay::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.essay::before {
+  inset: 0 auto 0 calc(var(--paper-inset) * 0.48);
+  width: 1px;
+  background: var(--color-hero-rim);
+}
+
+.essay::after {
+  inset: 0 0 auto;
+  height: 15rem;
+  background: radial-gradient(var(--color-header-accent) 0.8px, transparent 1px) 0 0 / 16px 16px;
+  mask-image: linear-gradient(black, transparent);
+  opacity: 0.22;
+}
+
 .notes-back-link {
   display: inline-block;
   margin-bottom: 1rem;
@@ -3310,7 +3354,52 @@ em {
 }
 
 .essay__header {
-  margin-bottom: var(--spacing);
+  padding-bottom: 1.3rem;
+  border-bottom: 1px dashed var(--color-border);
+  margin-bottom: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.essay__folio {
+  width: fit-content;
+  margin-bottom: 1rem;
+  color: var(--color-notes-link);
+  font: 600 clamp(1.45rem, 4vw, 1.85rem)/1.1 var(--font-hand);
+  transform: rotate(-3deg);
+}
+
+.essay__number {
+  margin-left: 0.2em;
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+  text-decoration-thickness: 2px;
+}
+
+.essay__header h1 {
+  font-size: clamp(1.6rem, 1rem + 3.5vw, 2.6rem);
+  margin-bottom: 1.1rem;
+}
+
+.essay > .signature {
+  display: block;
+  margin: 1rem 0 0 auto;
+  width: clamp(6rem, 15vw, 8rem);
+}
+
+@media (max-width: 600px) {
+  .page-thought main,
+  .page-notebook-article main {
+    --paper-inset: 1rem;
+    padding-inline: 0.6rem;
+  }
+
+  .essay {
+    box-shadow: 3px 3px var(--color-bg), 4px 4px var(--color-border);
+    padding-bottom: 1rem;
+  }
+
+  .essay::before {
+    display: none;
+  }
 }
 
 .essay__meta {
@@ -3329,11 +3418,6 @@ em {
 
 .essay__updated,
 .essay__meta-separator {
-  font-size: 0.85rem;
-  color: var(--color-muted);
-}
-
-.essay__share-separator {
   font-size: 0.85rem;
   color: var(--color-muted);
 }
@@ -3360,6 +3444,41 @@ em {
 
 .content blockquote > :last-child {
   margin-bottom: 0;
+}
+
+/* Give the summary its own strip between the header and the first section.
+   The handwritten label sits in the margin when there's room for it. */
+.page-notebook-article .essay__header + blockquote {
+  position: relative;
+  border-left: 0;
+  border-bottom: 1px dashed var(--color-border);
+  padding: 0 0 clamp(1.5rem, 4vw, 2.25rem);
+  color: inherit;
+  font-size: 0.96rem;
+  text-wrap: pretty;
+}
+
+.page-notebook-article .essay__header + blockquote > p:first-child > strong:first-child {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.85rem;
+  padding-inline: 0.12em;
+  font: 700 1.65rem/1.1 var(--font-hand);
+  color: var(--color-notes-link);
+  background: linear-gradient(transparent 65%, var(--color-hero-mark) 65% 94%, transparent 94%);
+  transform: rotate(-4deg);
+}
+
+@media (min-width: 760px) {
+  .page-notebook-article .essay__header + blockquote {
+    padding-left: 8rem;
+  }
+
+  .page-notebook-article .essay__header + blockquote > p:first-child > strong:first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
 }
 
 /* A prompt quoted in an article, collapsible so a long one can be folded. */
@@ -3530,8 +3649,7 @@ em {
    markup, so without JavaScript the page is static. As each step is reached
    its parts rise into place one after another (`--reveal-delay`); the rail
    on the left fills with the scroll and lights each step's square as the
-   reader gets there. With reduced motion only the rail is kept. An article
-   (`data-scroll-headings`) gets only the rail, one square per section. */
+   reader gets there. With reduced motion only the rail is kept. */
 .reveal {
   opacity: 0;
   transform: translateY(1.5rem);
@@ -3669,6 +3787,18 @@ em {
 }
 
 @media print {
+  .essay {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .essay::before,
+  .essay::after {
+    display: none;
+  }
+
   body::before {
     display: none;
   }
@@ -4224,8 +4354,11 @@ img {
     padding: 0 1rem 1.25rem;
   }
 
-  .essay__share-separator--linkedin,
-  .essay__share-separator--x,
+  .essay__meta {
+    gap: 0.2rem 0.8rem;
+  }
+
+  .essay__meta-separator,
   .linkedin-share-link,
   .x-share-link {
     display: none;
