@@ -64,6 +64,33 @@ function normalizeDate(date) {
   return null;
 }
 
+// The body of an article as Markdown that still makes sense away from the
+// site: image and same-site link addresses become absolute, a folded prompt
+// (<details>) becomes a bold label over its quote, and the Nunjucks `raw`
+// guards go. Code is left alone.
+function portableMarkdown(source, url) {
+  const code = /(`{3,}[\s\S]*?`{3,}|~{3,}[\s\S]*?~{3,}|`[^`\n]+`)/;
+  const absolute = (match, before, target) => before + new URL(target, url).toString();
+
+  return source
+    .replace(/\{%-?\s*(?:end)?raw\s*-?%\}/g, "")
+    .split(code)
+    .map((part, index) =>
+      index % 2
+        ? part
+        : part
+            .replace(/(!\[[^\]]*\]\()([^)\s]+)/g, absolute)
+            .replace(/(\]\()((?:\.{0,2}\/|#)[^)\s]*)/g, absolute)
+            .replace(/<summary[^>]*>([\s\S]*?)<\/summary>/g, (match, label) =>
+              `**${label.replace(/<\/?code>/g, "`").trim()}**`,
+            )
+            .replace(/<\/?details[^>]*>/g, "")
+            .replace(/\n{3,}/g, "\n\n"),
+    )
+    .join("")
+    .trim();
+}
+
 module.exports = function (eleventyConfig) {
   const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/";
 
@@ -291,6 +318,32 @@ module.exports = function (eleventyConfig) {
     }
 
     return `${year}-${month}-${day}`;
+  });
+  // What the "copy for AI" button of an article puts on the clipboard: the
+  // title, a list of metadata and the whole text, in Markdown. It starts from
+  // the source file (`page.rawInput`), not from the rendered page, so math
+  // stays as LaTeX and footnotes keep their keys.
+  eleventyConfig.addFilter("articleMarkdown", (source, article) => {
+    const t = i18n[article.lang];
+    const day = (date) => normalizeDate(date)?.toISOString().slice(0, 10);
+    const metadata = [
+      [t.author, article.author],
+      [t.source, article.url],
+      [t.published, day(article.date)],
+      [t.lastEdited, day(article.updated)],
+      [t.topics, article.topics?.join(", ")],
+      [t.description, article.description],
+    ];
+
+    return [
+      `# ${article.title}`,
+      metadata
+        .filter(([, value]) => value)
+        .map(([label, value]) => `- ${label}: ${value}`)
+        .join("\n"),
+      "---",
+      portableMarkdown(source, article.url),
+    ].join("\n\n");
   });
   eleventyConfig.addFilter("relativeUrl", (targetUrl, currentPageUrl = "/") => {
     if (!targetUrl) {

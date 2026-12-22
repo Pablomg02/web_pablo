@@ -55,3 +55,4 @@ Copy this exact shape (from `src/notebook/letting-ai-build-an-engineering-tool.m
 - The article appears in the lists at `/notebook/` and `/es/notebook/`, newest `date` first, and in `/llms.txt` (English only; it prints `title` and `description`).
 - Language comes from the folder (`src/es/es.json` sets `lang: "es"`). Never set `lang` in the article.
 - "Download as PDF" link: `src/_includes/essay.njk`, shown only if the `.pdf` exists.
+- "Copy article for AI" button (Thoughts too): copies the article's Markdown source under a title and metadata list. The `articleMarkdown` filter in `.eleventy.js` builds the text; nothing to do per article.

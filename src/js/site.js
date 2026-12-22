@@ -5,12 +5,14 @@ var siteStringsByLang = {
     switchToDark: 'Switch to dark mode',
     switchToLight: 'Switch to light mode',
     copied: 'Copied',
+    copyFailed: 'Could not copy',
     pageSections: 'Page sections',
   },
   es: {
     switchToDark: 'Cambiar a modo oscuro',
     switchToLight: 'Cambiar a modo claro',
     copied: 'Copiado',
+    copyFailed: 'No se pudo copiar',
     pageSections: 'Secciones de la página',
   },
 };
@@ -200,18 +202,25 @@ var siteStrings = siteStringsByLang[document.documentElement.lang] || siteString
   });
 }());
 
+// Share links, and the button that copies a whole article for an AI.
 (function () {
   var shareLinks = document.querySelectorAll('[data-share-link]');
+  var copyButton = document.querySelector('[data-copy-article]');
+  var articleMarkdown = document.querySelector('[data-article-markdown]');
 
-  if (!shareLinks.length) {
-    return;
-  }
-
+  // Some browsers built into other apps have the clipboard API and refuse to
+  // use it; copying from a selected text field still works in many of them.
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
+      return navigator.clipboard.writeText(text).catch(function () {
+        return copyFromField(text);
+      });
     }
 
+    return copyFromField(text);
+  }
+
+  function copyFromField(text) {
     return new Promise(function (resolve, reject) {
       var textArea = document.createElement('textarea');
       textArea.value = text;
@@ -278,6 +287,22 @@ var siteStrings = siteStringsByLang[document.documentElement.lang] || siteString
       });
     });
   });
+
+  // The Markdown travels in the page, inside a <template>, so the copy is
+  // immediate: Safari refuses one that waits for a download after the click.
+  if (copyButton && articleMarkdown) {
+    copyButton.addEventListener('click', function () {
+      copyText(articleMarkdown.content.textContent).then(function () {
+        showTemporaryLabel(copyButton, siteStrings.copied);
+      }).catch(function () {
+        showTemporaryLabel(copyButton, siteStrings.copyFailed);
+      });
+    });
+
+    document.querySelectorAll('[data-copy-article-control]').forEach(function (control) {
+      control.hidden = false;
+    });
+  }
 }());
 
 // Scroll story (see "Scroll story" in style.css), on the pages whose markup

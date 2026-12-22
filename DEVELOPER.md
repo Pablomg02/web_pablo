@@ -74,7 +74,7 @@ Structure, in data + template:
 - `src/css/style.css`
   - Global styles.
 - `src/js/site.js`
-  - Progressive interactions: theme, dropdown menu and share.
+  - Progressive interactions: theme, dropdown menu, share and copying an article for an AI.
 - `src/assets/fonts/space-grotesk-latin.woff2`
   - Local font for body text, headings and interface.
 - `src/assets/fonts/orbitron-latin.woff2`

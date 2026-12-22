@@ -65,6 +65,17 @@ layout: base.njk
             aria-label="{{ t.downloadAsPdf }}: {{ title | escape }}"
           >{{ t.downloadPdf }}</a>
         {% endif %}
+        {#- Copies the text in the <template> below. It needs the script, which
+           shows it. #}
+        <span class="essay__meta-separator" aria-hidden="true" data-copy-article-control hidden>|</span>
+        <button
+          class="copy-article"
+          type="button"
+          title="{{ t.copyForAiHint }}"
+          data-copy-article
+          data-copy-article-control
+          hidden
+        >{{ t.copyForAi }}</button>
       </div>
       {% if topics and topics.length %}
         <div class="essay__meta essay__meta--tags">
@@ -74,6 +85,18 @@ layout: base.njk
         </div>
       {% endif %}
     {% endif %}
+    <template data-article-markdown>
+      {{- page.rawInput | articleMarkdown({
+        lang: lang,
+        title: title,
+        author: site.author,
+        url: page.url | absoluteUrl(site.url),
+        date: date,
+        updated: updated,
+        topics: topics,
+        description: description
+      }) | escape -}}
+    </template>
   </header>
   {{ content | safe }}
   {% include "partials/signature.njk" %}

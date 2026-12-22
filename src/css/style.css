@@ -3425,9 +3425,28 @@ em {
 .share-link,
 .linkedin-share-link,
 .x-share-link,
-.pdf-download-link {
+.pdf-download-link,
+.copy-article {
   font-size: 0.85rem;
   color: var(--color-notes-link);
+}
+
+/* A button that reads as one more link of the row. */
+.copy-article {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.08em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.copy-article:hover {
+  color: var(--color-text);
 }
 
 /* --- Quotations --- */
@@ -4378,6 +4397,7 @@ img {
 .linkedin-share-link:focus-visible,
 .x-share-link:focus-visible,
 .pdf-download-link:focus-visible,
+.copy-article:focus-visible,
 .photo-tile:focus-visible,
 .photo-band:focus-visible,
 .gallery-viewer__button:focus-visible,
