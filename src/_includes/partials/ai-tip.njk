@@ -1,0 +1,10 @@
+{#- The tip that slides in on the home a few seconds after it opens: it
+   suggests handing the site's address to an AI. It is not a dialog: it takes
+   no focus and covers nothing that has to be used. site.js shows it, and
+   remembers when it has been closed or its link copied. -#}
+<aside class="ai-tip" data-ai-tip aria-labelledby="ai-tip-title" hidden>
+  <p class="ai-tip__title" id="ai-tip-title">{{ t.aiTipTitle }}</p>
+  <p class="ai-tip__text">{{ t.aiTipText }}</p>
+  <button type="button" class="ai-tip__copy" data-copy-text="{{ site.url | escape }}">{{ t.aiTipCopy }}</button>
+  <button type="button" class="ai-tip__close" aria-label="{{ t.close }}">&times;</button>
+</aside>

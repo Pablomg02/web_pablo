@@ -48,6 +48,10 @@ module.exports = {
     previousPhoto: "Previous photo",
     nextPhoto: "Next photo",
     photoViewer: "Photo and its story",
+    aiTipTitle: "Want your AI to spare you this unbearable text?",
+    aiTipText: "Give it the link to this site, pablomagarinos.es, and it will answer your questions about me. It can read everything!",
+    aiTipCopy: "Copy link",
+    close: "Close",
   },
   es: {
     languageName: "Español",
@@ -89,5 +93,9 @@ module.exports = {
     previousPhoto: "Foto anterior",
     nextPhoto: "Foto siguiente",
     photoViewer: "Foto y su historia",
+    aiTipTitle: "¿Quieres que tu IA te ahorre leer este texto insoportable?",
+    aiTipText: "Pásale el enlace de la página, pablomagarinos.es, y te responderá sobre mí. ¡Puede leer todo el contenido!",
+    aiTipCopy: "Copiar enlace",
+    close: "Cerrar",
   },
 };

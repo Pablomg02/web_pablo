@@ -260,6 +260,7 @@
       <a href="{{ '/how-i-made-the-web/' | localeUrl(lang) | relativeUrl(page.url) }}">{{ t.howIMadeTheWeb }}</a>
     </div>
   </footer>
+  {% if pageKey == 'index' %}{% include "partials/ai-tip.njk" %}{% endif %}
   <script defer src="{{ '/js/site.js' | versioned | relativeUrl(page.url) }}"></script>
 </body>
 </html>

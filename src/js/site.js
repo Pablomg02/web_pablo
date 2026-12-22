@@ -202,7 +202,8 @@ var siteStrings = siteStringsByLang[document.documentElement.lang] || siteString
   });
 }());
 
-// Share links, and the button that copies a whole article for an AI.
+// Share links, the button that copies a whole article for an AI, and any
+// button with a fixed text to copy in `data-copy-text`.
 (function () {
   var shareLinks = document.querySelectorAll('[data-share-link]');
   var copyButton = document.querySelector('[data-copy-article]');
@@ -288,20 +289,82 @@ var siteStrings = siteStringsByLang[document.documentElement.lang] || siteString
     });
   });
 
+  function copyOnClick(button, text) {
+    button.addEventListener('click', function () {
+      copyText(text).then(function () {
+        showTemporaryLabel(button, siteStrings.copied);
+      }).catch(function () {
+        showTemporaryLabel(button, siteStrings.copyFailed);
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-copy-text]').forEach(function (button) {
+    copyOnClick(button, button.dataset.copyText);
+  });
+
   // The Markdown travels in the page, inside a <template>, so the copy is
   // immediate: Safari refuses one that waits for a download after the click.
   if (copyButton && articleMarkdown) {
-    copyButton.addEventListener('click', function () {
-      copyText(articleMarkdown.content.textContent).then(function () {
-        showTemporaryLabel(copyButton, siteStrings.copied);
-      }).catch(function () {
-        showTemporaryLabel(copyButton, siteStrings.copyFailed);
-      });
-    });
+    copyOnClick(copyButton, articleMarkdown.content.textContent);
 
     document.querySelectorAll('[data-copy-article-control]').forEach(function (control) {
       control.hidden = false;
     });
+  }
+}());
+
+// The AI tip on the home (partials/ai-tip.njk): it shows a few seconds after
+// the page does. Once it is closed, or its link copied, it does not return.
+(function () {
+  var tip = document.querySelector('[data-ai-tip]');
+  if (!tip) {
+    return;
+  }
+
+  var storageKey = 'ai-tip-dismissed';
+  var delay = 6000;
+
+  function isDismissed() {
+    try {
+      return window.localStorage.getItem(storageKey) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function dismiss() {
+    try {
+      window.localStorage.setItem(storageKey, '1');
+    } catch (error) {
+      // Without storage the tip shows again on the next visit.
+    }
+  }
+
+  function close() {
+    dismiss();
+    tip.hidden = true;
+  }
+
+  function start() {
+    window.setTimeout(function () {
+      tip.hidden = isDismissed();
+    }, delay);
+  }
+
+  tip.querySelector('.ai-tip__copy').addEventListener('click', dismiss);
+  tip.querySelector('.ai-tip__close').addEventListener('click', close);
+  tip.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      close();
+    }
+  });
+
+  // A page prerendered on hover has not been seen yet: wait until it is.
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', start, { once: true });
+  } else {
+    start();
   }
 }());
 

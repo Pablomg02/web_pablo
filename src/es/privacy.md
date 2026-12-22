@@ -10,7 +10,7 @@ pageKey: privacy
 
 Esta web no usa analíticas, contadores de visitas, cookies publicitarias, formularios de contacto, rastreadores de terceros ni fuentes alojadas externamente.
 
-El único almacenamiento del navegador que usa esta web directamente es *localStorage*, que recuerda si prefieres el tema claro o el oscuro.
+El único almacenamiento del navegador que usa esta web directamente es *localStorage*, que recuerda si prefieres el tema claro o el oscuro y si ya has cerrado el aviso de la portada.
 
 La web está alojada en GitHub Pages. GitHub puede tratar los datos técnicos necesarios para prestar y proteger el servicio. Consulta la [recogida de datos de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection) y la [Declaración de privacidad de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
 
