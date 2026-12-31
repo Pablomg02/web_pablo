@@ -4439,7 +4439,8 @@ img {
 
 /* --- AI tip (home) --- */
 /* A handwritten note, like the ones of the research map, that slides into the
-   corner a few seconds after the page opens (see site.js). */
+   corner a few seconds after the page opens (see site.js). It is see-through;
+   the blur keeps its text readable over the page's. */
 .ai-tip {
   position: fixed;
   right: 1.25rem;
@@ -4449,7 +4450,9 @@ img {
   padding: 0.9rem 1.1rem 1rem;
   border: 2px solid var(--color-muted);
   border-radius: 6px 14px 5px 12px / 12px 5px 14px 6px;
-  background: var(--color-surface-solid);
+  background: color-mix(in srgb, var(--color-surface-solid) 58%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   box-shadow: 5px 5px 0 var(--color-accent-soft);
   animation: ai-tip-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
@@ -4518,6 +4521,32 @@ img {
   .ai-tip {
     right: 0.75rem;
     bottom: 0.75rem;
+    width: min(16rem, 100vw - 1.5rem);
+    padding: 0.55rem 0.75rem 0.5rem;
+    border-width: 1.5px;
+    box-shadow: 3px 3px 0 var(--color-accent-soft);
+  }
+
+  .ai-tip__title {
+    margin: 0 1.25rem 0.25rem 0;
+    font-size: 1.15rem;
+  }
+
+  .ai-tip__text {
+    margin-bottom: 0.2rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .ai-tip__copy {
+    padding: 0.2rem 0;
+    font-size: 0.8rem;
+  }
+
+  .ai-tip__close {
+    top: 0;
+    right: 0.1rem;
+    font-size: 1.6rem;
   }
 }
 
