@@ -7,8 +7,9 @@
 // under, so the Spanish page cites it as is rather than inventing a new one.
 //
 // `body` entries hold inline HTML (<strong>, <a>) and are printed with `| safe`.
-// `venue` is the publication line under the title; `links` is the Paper / DOI
-// row at the foot of an entry; `summary` is the one-liner that llms.txt prints
+// `venue` is the publication line under the title; `body` is the description,
+// folded until the reader opens the entry; `links` is the Paper / DOI row at
+// its foot, always in view; `summary` is the one-liner that llms.txt prints
 // (English only, like llms.txt), kept here so the machine-readable index
 // cannot drift from the page. Newest first — the template does not sort.
 const paper = { en: "Paper", es: "Artículo" };
@@ -24,6 +25,37 @@ module.exports = {
     es: "Este es mi trabajo de investigación público hasta ahora. Actualmente trabajo en <strong>aprendizaje por refuerzo bajo observabilidad parcial</strong>: estados de creencia, <strong>modelos del mundo</strong> y <strong>metaaprendizaje</strong>, orientado a sistemas multiagente y a la IA corporeizada. Parte de ello debería hacerse público pronto.",
   },
   publications: [
+    {
+      title:
+        "Community RL on Consumer GPUs: Methods, Scaling, and When It Pays Off. A Simulation Study",
+      venue: {
+        en: "January 2027 — Preprint, Zenodo",
+        es: "Enero de 2027, preprint en Zenodo",
+      },
+      summary:
+        "Simulation study of how a community could train a reasoning model with GRPO on the consumer GPUs its members already own: what to exchange over home connections, how many cards match an H100, and when pooling beats renting. Not peer reviewed; the system is simulated, not built.",
+      body: {
+        en: [
+          "Could a community train a reasoning model with the <strong>GPUs its members already have at home</strong>? This preprint studies the case in which every GPU holds the whole model, so the slow home connection is only used to learn together. In a simulator, it compares <strong>seven ways of sharing the learning</strong> across 108 conditions.",
+          "Averaging <strong>gradients compressed to 4 bits</strong> is a good starting point, and no other scheme that uses only consumer GPUs has a general advantage over it. When little data has to be sent, about 5.5 RTX 4090s match one H100, and the community gains most when <strong>experience is slow to collect</strong>, as with a robot simulator.",
+          "It is a simulation study and has not been peer reviewed: the system has not been built, and only the tolerance to 4-bit gradients was tested on a real language model, a small one.",
+        ],
+        es: [
+          "¿Podría una comunidad entrenar un modelo razonador con las <strong>GPUs que su gente ya tiene en casa</strong>? Este preprint estudia el caso en el que cada GPU guarda el modelo entero, de modo que la conexión doméstica, que es lenta, solo se usa para aprender en común. En un simulador, compara <strong>siete formas de compartir el aprendizaje</strong> en 108 situaciones.",
+          "Promediar <strong>gradientes comprimidos a 4 bits</strong> es un buen punto de partida, y ningún otro método que use solo GPUs domésticas tiene una ventaja general sobre él. Cuando hay que enviar pocos datos, unas 5,5 RTX 4090 igualan a una H100, y la comunidad gana más cuando <strong>conseguir experiencia es lento</strong>, como con un simulador de robots.",
+          "Es un estudio simulado y sin revisión por pares: el sistema no se ha construido, y lo único que se probó en un modelo de lenguaje real, uno pequeño, es si tolera los gradientes a 4 bits.",
+        ],
+      },
+      links: [
+        { label: paper, url: "https://pablomg02.github.io/community-rl/paper.pdf" },
+        { label: "DOI", url: "https://doi.org/10.5281/zenodo.25874086" },
+        {
+          label: { en: "Interactive site", es: "Página interactiva" },
+          url: "https://pablomg02.github.io/community-rl/",
+        },
+        { label: "GitHub", url: "https://github.com/Pablomg02/community-rl" },
+      ],
+    },
     {
       title:
         "Multi-Agent Reinforcement Learning for Drone-Based Search and Rescue Missions",
