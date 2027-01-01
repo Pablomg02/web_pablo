@@ -2419,16 +2419,107 @@ hr {
   }
 }
 
-/* Research */
+/* Research: each publication is folded to its title, venue and links, so the
+   page stays short however many there are. The whole title row opens the
+   description; the chevron on its right turns over when it does. */
 .publication {
-  margin-top: 3.75rem;
+  padding: 1.6rem 0;
   border-top: 1px solid var(--color-border);
 }
 
+.publication:last-of-type {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.publication__summary {
+  position: relative;
+  display: block;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+
+.publication__summary::-webkit-details-marker {
+  display: none;
+}
+
+.publication__summary::after {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid var(--color-header-accent);
+  border-bottom: 2px solid var(--color-header-accent);
+  transform: rotate(45deg);
+}
+
+.publication__details[open] > .publication__summary::after {
+  top: 0.85rem;
+  transform: rotate(-135deg);
+}
+
+/* Smaller than a section's h2, and without its dash: these are the rows of a
+   list. */
 .publication__title {
-  max-width: 28ch;
-  margin-top: 1.75rem;
+  margin: 0;
+  font-size: clamp(1.2rem, 2.3vw, 1.45rem);
+  line-height: 1.3;
+  text-wrap: pretty;
   color: var(--color-text);
+  transition: color 0.2s;
+}
+
+.publication__title::after {
+  content: none;
+}
+
+.publication__summary:hover .publication__title {
+  color: var(--color-link);
+}
+
+.publication__body {
+  padding-top: 1.25rem;
+}
+
+.publication__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Where the browser can animate to an automatic height, the description
+   slides open; elsewhere it just appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .publication__summary::after {
+    transition: transform 0.3s ease, top 0.3s ease;
+  }
+
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    .publication__details {
+      interpolate-size: allow-keywords;
+    }
+
+    .publication__details::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+    }
+
+    .publication__details[open]::details-content {
+      height: auto;
+    }
+  }
+}
+
+/* On paper there is nothing to click, so every description is printed. */
+@media print {
+  .publication__details::details-content {
+    height: auto;
+    content-visibility: visible;
+  }
+
+  .publication__summary::after {
+    display: none;
+  }
 }
 
 /* A plain body-sized line under the intro. */
@@ -2450,6 +2541,8 @@ em {
 }
 
 .publication__venue {
+  display: block;
+  margin-top: 0.4rem;
   color: var(--color-muted);
 }
 
@@ -4351,13 +4444,11 @@ img {
     padding-bottom: 1rem;
   }
 
-  .experience-group__title,
-  .publication__title {
+  .experience-group__title {
     margin-top: 1.5rem;
   }
 
-  .experience-group,
-  .publication {
+  .experience-group {
     margin-top: 3rem;
   }
 

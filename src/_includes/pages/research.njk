@@ -1,4 +1,6 @@
-{#- Body of /research/ and /es/research/, from src/_data/research.js. #}
+{#- Body of /research/ and /es/research/, from src/_data/research.js. Each
+   publication is folded to its title, venue and links; the title opens the
+   description. #}
 <h1>{{ research.title | localize(lang) }}</h1>
 <p class="research-intro">{{ research.lead | localize(lang) | safe }}</p>
 <p class="research-orcid"><a href="{{ research.orcid.url }}">ORCID: {{ research.orcid.id }}</a></p>
@@ -6,11 +8,17 @@
 {% for publication in research.publications %}
   {% set publicationId = 'publication-' + loop.index %}
   <article class="publication" data-scroll-step aria-labelledby="{{ publicationId }}">
-    <h2 class="publication__title" id="{{ publicationId }}">{{ publication.title | localize(lang) }}</h2>
-    <p class="publication__venue">{{ publication.venue | localize(lang) }}</p>
-    {% for paragraph in publication.body | localize(lang) %}
-      <p>{{ paragraph | safe }}</p>
-    {% endfor %}
+    <details class="publication__details">
+      <summary class="publication__summary">
+        <h2 class="publication__title" id="{{ publicationId }}">{{ publication.title | localize(lang) }}</h2>
+        <span class="publication__venue">{{ publication.venue | localize(lang) }}</span>
+      </summary>
+      <div class="publication__body">
+        {% for paragraph in publication.body | localize(lang) %}
+          <p>{{ paragraph | safe }}</p>
+        {% endfor %}
+      </div>
+    </details>
     {% if publication.links and publication.links.length %}
       <p class="publication__links">
         {%- for link in publication.links %}
