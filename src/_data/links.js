@@ -41,7 +41,7 @@ module.exports = [
       {
         label: "X",
         badge: "X",
-        url: "https://x.com/pablodotmd",
+        url: "https://x.com/pablomd",
         note: {
           en: "Where I share shorter thoughts and follow the field.",
           es: "Donde comparto ideas más breves y sigo la actualidad del sector.",
