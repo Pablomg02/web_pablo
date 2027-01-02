@@ -23,7 +23,7 @@ module.exports = {
   },
   favicon: "/assets/images/favicon.svg",
   faviconPng: "/assets/images/favicon.png",
-  twitterHandle: "@pablodotmd",
+  twitterHandle: "@pablomd",
   sameAs: [
     "https://www.linkedin.com/in/pablomagarinos/",
     "https://github.com/Pablomg02",
